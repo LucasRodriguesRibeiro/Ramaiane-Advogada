@@ -362,10 +362,10 @@ export default function App() {
     );
   }
 
-  // 3. Rota: Link na Bio (/instagrambio)
+  // 3. Rota: Link na Bio (/bio, /instagrambio)
   if (isBioPageActive) {
     return (
-      <div className="min-h-screen bg-[#0B0B0C] text-[#F7F7F5] flex flex-col selection:bg-[#D4AF37] selection:text-[#0B0B0C]">
+      <div className="min-h-screen bg-black text-[#F5F5F5] flex flex-col selection:bg-white/20 selection:text-white">
         <InstagramBioPage
           contact={emergencyContact}
           onNavigateHome={handleNavigateHome}
