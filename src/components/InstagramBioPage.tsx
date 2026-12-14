@@ -5,6 +5,7 @@ import logoImg from '../assets/images/logoadvogada.png';
 import bioProfileImg from '../assets/images/bio-profile.png';
 
 const DOCTOR_EMAIL = 'deyseramaianeadv@gmail.com';
+const SERIF_FONT = "'Playfair Display', Georgia, 'Times New Roman', serif";
 
 interface InstagramBioPageProps {
   contact: EmergencyContact;
@@ -14,6 +15,38 @@ interface InstagramBioPageProps {
   onOpenUrgentModal?: () => void;
   onOpenNucleoModal?: (nucleoId: string) => void;
 }
+
+const DiagonalArrowDownRight: React.FC = () => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.25"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    className="w-5 h-5 sm:w-[22px] sm:h-[22px] text-[#B5B5B5]"
+  >
+    <path d="M5 5L19 19" />
+    <path d="M19 9.5V19H9.5" />
+  </svg>
+);
+
+const DiagonalArrowDownLeft: React.FC = () => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.25"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    className="w-5 h-5 sm:w-[22px] sm:h-[22px] text-[#B5B5B5]"
+  >
+    <path d="M19 5L5 19" />
+    <path d="M14.5 19H5V9.5" />
+  </svg>
+);
 
 export const InstagramBioPage: React.FC<InstagramBioPageProps> = ({
   contact,
@@ -82,86 +115,208 @@ export const InstagramBioPage: React.FC<InstagramBioPageProps> = ({
     'w-full h-[46px] sm:h-[50px] rounded-full bg-[#131313] hover:bg-[#1E1E1E] active:scale-[0.985] border border-[#787878]/85 hover:border-[#D4D4D4] text-[#F5F5F5] text-[12px] sm:text-[13px] font-normal uppercase tracking-[0.12em] flex items-center justify-center transition-all duration-200 cursor-pointer';
 
   return (
-    <main className="min-h-screen w-full bg-black text-[#F5F5F5] flex flex-col items-center justify-center px-6 py-12 sm:py-16 font-sans-clean selection:bg-white/20 selection:text-white">
-      <div className="w-full max-w-[380px] flex flex-col items-center">
-        {/* Monograma Superior */}
-        <a
-          href="/"
-          onClick={(e) => {
-            e.preventDefault();
-            onNavigateHome();
-          }}
-          aria-label="Ir para o site do escritório"
-          className="mb-12 sm:mb-14 flex items-center justify-center hover:opacity-90 transition-opacity duration-200"
-        >
-          <img
-            src={logoImg}
-            alt="Ramaiane Advocacia Criminal"
-            className="h-[68px] sm:h-[76px] w-auto object-contain brightness-110 select-none"
-          />
-        </a>
-
-        {/* Foto Circular com Aro Fino Prateado */}
-        <div className="w-[210px] h-[210px] sm:w-[232px] sm:h-[232px] rounded-full p-[7px] sm:p-[8px] border border-[#9E9E9E]/75 bg-black flex items-center justify-center">
-          <div className="w-full h-full rounded-full overflow-hidden bg-white">
-            <img
-              src={bioProfileImg}
-              alt="Dra. Ramaiane - Advocacia Criminal"
-              className="w-full h-full object-cover scale-[1.03] select-none"
-            />
-          </div>
-        </div>
-
-        {/* Nome e Especialidade */}
-        <header className="mt-7 sm:mt-8 text-center flex flex-col items-center">
-          <h1
-            className="text-[38px] sm:text-[42px] font-normal text-[#F5F5F5] leading-[1.1] tracking-[0.015em]"
-            style={{ fontFamily: "'Playfair Display', Georgia, 'Times New Roman', serif" }}
-          >
-            Ramaiane
-          </h1>
-          <p className="mt-2 text-[11px] sm:text-[12px] font-light uppercase tracking-[0.26em] text-[#9A9A9A]">
-            ADVOCACIA CRIMINAL
-          </p>
-        </header>
-
-        {/* Botões em Pilha */}
-        <nav
-          aria-label="Links principais"
-          className="mt-9 sm:mt-10 w-full max-w-[280px] sm:max-w-[304px] flex flex-col gap-3.5 sm:gap-4"
-        >
-          <a
-            href={waFaleComigoUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={buttonClassName}
-          >
-            FALE COMIGO
-          </a>
-
+    <main className="w-full bg-black text-[#F5F5F5] font-sans-clean selection:bg-white/20 selection:text-white">
+      {/* 1ª Dobra — Capa e Botões Principais */}
+      <section className="min-h-[100svh] w-full flex flex-col items-center justify-center px-6 py-12 sm:py-16">
+        <div className="w-full max-w-[380px] flex flex-col items-center">
+          {/* Monograma Superior */}
           <a
             href="/"
             onClick={(e) => {
               e.preventDefault();
               onNavigateHome();
             }}
-            className={buttonClassName}
+            aria-label="Ir para o site do escritório"
+            className="mb-12 sm:mb-14 flex items-center justify-center hover:opacity-90 transition-opacity duration-200"
           >
-            SITE DO ESCRITÓRIO
+            <img
+              src={logoImg}
+              alt="Ramaiane Advocacia Criminal"
+              className="h-[68px] sm:h-[76px] w-auto object-contain brightness-110 select-none"
+            />
           </a>
 
-          <button
-            type="button"
-            onClick={() => {
-              setEmailCopied(false);
-              setIsEmailModalOpen(true);
-            }}
-            className={buttonClassName}
+          {/* Foto Circular com Aro Fino Prateado */}
+          <div className="w-[210px] h-[210px] sm:w-[232px] sm:h-[232px] rounded-full p-[7px] sm:p-[8px] border border-[#9E9E9E]/75 bg-black flex items-center justify-center">
+            <div className="w-full h-full rounded-full overflow-hidden bg-white">
+              <img
+                src={bioProfileImg}
+                alt="Dra. Ramaiane - Advocacia Criminal"
+                className="w-full h-full object-cover select-none"
+              />
+            </div>
+          </div>
+
+          {/* Nome e Especialidade */}
+          <header className="mt-7 sm:mt-8 text-center flex flex-col items-center">
+            <h1
+              className="text-[38px] sm:text-[42px] font-normal text-[#F5F5F5] leading-[1.1] tracking-[0.015em]"
+              style={{ fontFamily: SERIF_FONT }}
+            >
+              Ramaiane
+            </h1>
+            <p className="mt-2 text-[11px] sm:text-[12px] font-light uppercase tracking-[0.26em] text-[#9A9A9A]">
+              ADVOCACIA CRIMINAL
+            </p>
+          </header>
+
+          {/* Botões em Pilha */}
+          <nav
+            aria-label="Links principais"
+            className="mt-9 sm:mt-10 w-full max-w-[280px] sm:max-w-[304px] flex flex-col gap-3.5 sm:gap-4"
           >
-            ATENDIMENTO POR E-MAIL
-          </button>
-        </nav>
-      </div>
+            <a
+              href={waFaleComigoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={buttonClassName}
+            >
+              FALE COMIGO
+            </a>
+
+            <a
+              href="/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigateHome();
+              }}
+              className={buttonClassName}
+            >
+              SITE DO ESCRITÓRIO
+            </a>
+
+            <button
+              type="button"
+              onClick={() => {
+                setEmailCopied(false);
+                setIsEmailModalOpen(true);
+              }}
+              className={buttonClassName}
+            >
+              ATENDIMENTO POR E-MAIL
+            </button>
+          </nav>
+        </div>
+      </section>
+
+      {/* 2ª Dobra — Áreas de Atuação, Abrangência e Condução do Caso */}
+      <section className="min-h-[100svh] w-full flex flex-col items-center justify-center px-6 pt-8 pb-16 sm:py-16">
+        <div className="w-full max-w-[380px] flex flex-col items-center text-center">
+          {/* Foto Circular Menor com Aro Fino Prateado */}
+          <div className="w-[136px] h-[136px] sm:w-[152px] sm:h-[152px] rounded-full p-[5px] sm:p-[6px] border border-[#9E9E9E]/75 bg-black flex items-center justify-center">
+            <div className="w-full h-full rounded-full overflow-hidden bg-white">
+              <img
+                src={bioProfileImg}
+                alt="Dra. Ramaiane - Advocacia Criminal"
+                className="w-full h-full object-cover select-none"
+              />
+            </div>
+          </div>
+
+          {/* Áreas de Atuação */}
+          <div className="mt-8 sm:mt-9 flex flex-col items-center">
+            <p className="text-[10.5px] sm:text-[11.5px] font-light uppercase tracking-[0.26em] text-[#9A9A9A]">
+              ÁREAS DE ATUAÇÃO
+            </p>
+            <ul
+              className="mt-4 space-y-1.5 text-[23px] sm:text-[26px] font-normal text-[#F2F2F2] leading-[1.35]"
+              style={{ fontFamily: SERIF_FONT }}
+            >
+              <li>Defesa Criminal</li>
+              <li>Penal Empresarial</li>
+              <li>Penal Médico</li>
+            </ul>
+          </div>
+
+          {/* Onde Atuo */}
+          <div className="mt-9 sm:mt-10 flex flex-col items-center">
+            <p className="text-[10.5px] sm:text-[11.5px] font-light uppercase tracking-[0.26em] text-[#9A9A9A]">
+              ONDE ATUO
+            </p>
+            <p
+              className="mt-4 text-[13.5px] sm:text-[15.5px] font-normal text-[#F2F2F2] whitespace-nowrap tracking-[0.01em]"
+              style={{ fontFamily: SERIF_FONT }}
+            >
+              Juazeiro
+              <span className="mx-2 text-[#6E6E6E] font-sans font-extralight">|</span>
+              Petrolina
+              <span className="mx-2 text-[#6E6E6E] font-sans font-extralight">|</span>
+              Manaus
+              <span className="mx-2 text-[#6E6E6E] font-sans font-extralight">|</span>
+              São Paulo
+            </p>
+            <p className="mt-2.5 text-[10.5px] sm:text-[11.5px] font-light uppercase tracking-[0.26em] text-[#9A9A9A]">
+              E EM TODO O BRASIL
+            </p>
+          </div>
+
+          {/* Linha Divisória Horizontal */}
+          <div className="w-full max-w-[330px] sm:max-w-[356px] h-px bg-[#686868]/60 my-9 sm:my-11" />
+
+          {/* Como Conduzimos o Seu Caso */}
+          <div className="w-full max-w-[336px] sm:max-w-[360px] flex flex-col items-center">
+            <h2
+              className="text-[24px] sm:text-[27px] font-normal text-[#F2F2F2] leading-[1.2] tracking-[0.01em]"
+              style={{ fontFamily: SERIF_FONT }}
+            >
+              Como conduzimos o seu caso
+            </h2>
+
+            {/* Fluxo em Zigue-Zague (01 -> 02 -> 03 -> 04) */}
+            <ol
+              className="mt-8 sm:mt-9 w-full flex flex-col text-left"
+              style={{ fontFamily: SERIF_FONT }}
+            >
+              {/* 01 */}
+              <li className="flex items-baseline gap-3 self-start">
+                <span className="text-[12px] sm:text-[13px] italic text-[#8E8E8E]">01</span>
+                <span className="text-[17.5px] sm:text-[19.5px] font-normal text-[#F2F2F2]">
+                  Diagnóstico jurídico
+                </span>
+              </li>
+
+              {/* Seta ↘ */}
+              <li aria-hidden="true" className="my-2.5 sm:my-3 pl-[38%]">
+                <DiagonalArrowDownRight />
+              </li>
+
+              {/* 02 */}
+              <li className="flex items-baseline gap-3 pl-[42%] sm:pl-[44%]">
+                <span className="text-[12px] sm:text-[13px] italic text-[#8E8E8E]">02</span>
+                <span className="text-[17.5px] sm:text-[19.5px] font-normal text-[#F2F2F2] whitespace-nowrap">
+                  Tese de defesa
+                </span>
+              </li>
+
+              {/* Seta ↙ */}
+              <li aria-hidden="true" className="my-2.5 sm:my-3 pl-[38%]">
+                <DiagonalArrowDownLeft />
+              </li>
+
+              {/* 03 */}
+              <li className="flex items-baseline gap-3 self-start">
+                <span className="text-[12px] sm:text-[13px] italic text-[#8E8E8E]">03</span>
+                <span className="text-[17.5px] sm:text-[19.5px] font-normal text-[#F2F2F2]">
+                  Atuação processual
+                </span>
+              </li>
+
+              {/* Seta ↘ */}
+              <li aria-hidden="true" className="my-2.5 sm:my-3 pl-[38%]">
+                <DiagonalArrowDownRight />
+              </li>
+
+              {/* 04 */}
+              <li className="flex items-baseline gap-3 self-end">
+                <span className="text-[12px] sm:text-[13px] italic text-[#8E8E8E]">04</span>
+                <span className="text-[17.5px] sm:text-[19.5px] font-normal text-[#F2F2F2] whitespace-nowrap">
+                  Acompanhamento estratégico
+                </span>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
 
       {/* Modal de E-mail para Copiar */}
       {isEmailModalOpen && (
