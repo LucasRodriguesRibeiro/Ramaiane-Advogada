@@ -3,6 +3,7 @@ import { Copy, Check, X, Mail, ChevronRight, ChevronLeft } from 'lucide-react';
 import { EmergencyContact } from '../types';
 import logoImg from '../assets/images/logoadvogada.png';
 import bioProfileImg from '../assets/images/bio-profile.png';
+import assinaturaImg from '../assets/images/assinatura_transparente.png';
 
 const DOCTOR_EMAIL = 'deyseramaianeadv@gmail.com';
 const SERIF_FONT = "'Playfair Display', Georgia, 'Times New Roman', serif";
@@ -199,15 +200,15 @@ export const InstagramBioPage: React.FC<InstagramBioPageProps> = ({
                 </div>
               </div>
 
-              {/* Nome e Especialidade */}
-              <header className="mt-7 sm:mt-8 text-center flex flex-col items-center">
-                <h1
-                  className="text-[36px] sm:text-[42px] font-normal text-[#F5F5F5] leading-[1.1] tracking-[0.015em]"
-                  style={{ fontFamily: SERIF_FONT }}
-                >
-                  Ramaiane
-                </h1>
-                <p className="mt-2 text-[11px] sm:text-[12px] font-light uppercase tracking-[0.26em] text-[#9A9A9A]">
+              {/* Assinatura e Especialidade */}
+              <header className="mt-3 sm:mt-4 text-center flex flex-col items-center">
+                <h1 className="sr-only">Ramaiane</h1>
+                <img
+                  src={assinaturaImg}
+                  alt="Assinatura Ramaiane"
+                  className="h-[88px] sm:h-[104px] w-auto object-contain select-none filter invert brightness-200 contrast-125"
+                />
+                <p className="-mt-1 sm:-mt-1.5 text-[11px] sm:text-[12px] font-light uppercase tracking-[0.26em] text-[#9A9A9A]">
                   ADVOCACIA CRIMINAL
                 </p>
               </header>
