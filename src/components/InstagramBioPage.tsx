@@ -6,7 +6,8 @@ import bioProfileImg from '../assets/images/bio-profile.png';
 import assinaturaImg from '../assets/images/assinatura_transparente.png';
 
 const DOCTOR_EMAIL = 'deyseramaianeadv@gmail.com';
-const SERIF_FONT = "'Playfair Display', Georgia, 'Times New Roman', serif";
+const SECOND_FOLD_SERIF = "'Cormorant Garamond', Georgia, 'Times New Roman', serif";
+const ROMAN_FONT = "'Cinzel', 'Cormorant Garamond', Georgia, serif";
 
 interface InstagramBioPageProps {
   contact: EmergencyContact;
@@ -277,8 +278,8 @@ export const InstagramBioPage: React.FC<InstagramBioPageProps> = ({
                   ÁREAS DE ATUAÇÃO
                 </p>
                 <ul
-                  className="mt-3.5 space-y-1 text-[22px] sm:text-[26px] font-normal text-[#F2F2F2] leading-[1.35]"
-                  style={{ fontFamily: SERIF_FONT }}
+                  className="mt-3.5 space-y-1 text-[26px] sm:text-[30px] font-normal text-[#F2F2F2] leading-[1.3] tracking-[0.015em]"
+                  style={{ fontFamily: SECOND_FOLD_SERIF }}
                 >
                   <li>Defesa Criminal</li>
                   <li>Penal Empresarial</li>
@@ -292,8 +293,8 @@ export const InstagramBioPage: React.FC<InstagramBioPageProps> = ({
                   ONDE ATUO
                 </p>
                 <p
-                  className="mt-3.5 text-[12.5px] min-[390px]:text-[13.5px] sm:text-[15.5px] font-normal text-[#F2F2F2] whitespace-nowrap tracking-[0.01em]"
-                  style={{ fontFamily: SERIF_FONT }}
+                  className="mt-3.5 text-[15px] min-[390px]:text-[16.5px] sm:text-[18.5px] font-normal text-[#F2F2F2] whitespace-nowrap tracking-[0.02em]"
+                  style={{ fontFamily: SECOND_FOLD_SERIF }}
                 >
                   Juazeiro
                   <span className="mx-1.5 sm:mx-2 text-[#6E6E6E] font-sans font-extralight">|</span>
@@ -314,21 +315,26 @@ export const InstagramBioPage: React.FC<InstagramBioPageProps> = ({
               {/* Como Conduzimos o Seu Caso */}
               <div className="w-full max-w-[304px] sm:max-w-[360px] flex flex-col items-center">
                 <h2
-                  className="text-[22px] sm:text-[27px] font-normal text-[#F2F2F2] leading-[1.2] tracking-[0.01em]"
-                  style={{ fontFamily: SERIF_FONT }}
+                  className="text-[26px] sm:text-[31px] font-normal text-[#F2F2F2] leading-[1.2] tracking-[0.015em]"
+                  style={{ fontFamily: SECOND_FOLD_SERIF }}
                 >
                   Como conduzimos o seu caso
                 </h2>
 
-                {/* Fluxo em Zigue-Zague (01 -> 02 -> 03 -> 04) */}
+                {/* Fluxo em Zigue-Zague (I -> II -> III -> IV) */}
                 <ol
                   className="mt-6 sm:mt-8 w-full flex flex-col text-left"
-                  style={{ fontFamily: SERIF_FONT }}
+                  style={{ fontFamily: SECOND_FOLD_SERIF }}
                 >
-                  {/* 01 */}
+                  {/* I */}
                   <li className="flex items-baseline gap-2.5 sm:gap-3 self-start">
-                    <span className="text-[11.5px] sm:text-[13px] italic text-[#8E8E8E]">01</span>
-                    <span className="text-[16.5px] sm:text-[19.5px] font-normal text-[#F2F2F2]">
+                    <span
+                      className="text-[11px] sm:text-[12.5px] font-normal tracking-[0.12em] text-[#9E9E9E]"
+                      style={{ fontFamily: ROMAN_FONT }}
+                    >
+                      I
+                    </span>
+                    <span className="text-[19px] sm:text-[22px] font-normal text-[#F2F2F2] tracking-[0.01em]">
                       Diagnóstico jurídico
                     </span>
                   </li>
@@ -338,10 +344,15 @@ export const InstagramBioPage: React.FC<InstagramBioPageProps> = ({
                     <DiagonalArrowDownRight />
                   </li>
 
-                  {/* 02 */}
+                  {/* II */}
                   <li className="flex items-baseline gap-2.5 sm:gap-3 pl-[40%] sm:pl-[44%]">
-                    <span className="text-[11.5px] sm:text-[13px] italic text-[#8E8E8E]">02</span>
-                    <span className="text-[16.5px] sm:text-[19.5px] font-normal text-[#F2F2F2] whitespace-nowrap">
+                    <span
+                      className="text-[11px] sm:text-[12.5px] font-normal tracking-[0.12em] text-[#9E9E9E]"
+                      style={{ fontFamily: ROMAN_FONT }}
+                    >
+                      II
+                    </span>
+                    <span className="text-[19px] sm:text-[22px] font-normal text-[#F2F2F2] tracking-[0.01em] whitespace-nowrap">
                       Tese de defesa
                     </span>
                   </li>
@@ -351,10 +362,15 @@ export const InstagramBioPage: React.FC<InstagramBioPageProps> = ({
                     <DiagonalArrowDownLeft />
                   </li>
 
-                  {/* 03 */}
+                  {/* III */}
                   <li className="flex items-baseline gap-2.5 sm:gap-3 self-start">
-                    <span className="text-[11.5px] sm:text-[13px] italic text-[#8E8E8E]">03</span>
-                    <span className="text-[16.5px] sm:text-[19.5px] font-normal text-[#F2F2F2]">
+                    <span
+                      className="text-[11px] sm:text-[12.5px] font-normal tracking-[0.12em] text-[#9E9E9E]"
+                      style={{ fontFamily: ROMAN_FONT }}
+                    >
+                      III
+                    </span>
+                    <span className="text-[19px] sm:text-[22px] font-normal text-[#F2F2F2] tracking-[0.01em]">
                       Atuação processual
                     </span>
                   </li>
@@ -364,10 +380,15 @@ export const InstagramBioPage: React.FC<InstagramBioPageProps> = ({
                     <DiagonalArrowDownRight />
                   </li>
 
-                  {/* 04 */}
+                  {/* IV */}
                   <li className="flex items-baseline gap-2.5 sm:gap-3 self-end">
-                    <span className="text-[11.5px] sm:text-[13px] italic text-[#8E8E8E]">04</span>
-                    <span className="text-[16.5px] sm:text-[19.5px] font-normal text-[#F2F2F2] whitespace-nowrap">
+                    <span
+                      className="text-[11px] sm:text-[12.5px] font-normal tracking-[0.12em] text-[#9E9E9E]"
+                      style={{ fontFamily: ROMAN_FONT }}
+                    >
+                      IV
+                    </span>
+                    <span className="text-[19px] sm:text-[22px] font-normal text-[#F2F2F2] tracking-[0.01em] whitespace-nowrap">
                       Acompanhamento estratégico
                     </span>
                   </li>
